@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeonWallet - Crypto Wallet</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -22,7 +22,7 @@
         }
 
         .neon-glow {
-            text-shadow: 
+            text-shadow:
                 0 0 5px #0ff,
                 0 0 10px #0ff,
                 0 0 20px #0ff,
@@ -30,7 +30,7 @@
         }
 
         .neon-glow-purple {
-            text-shadow: 
+            text-shadow:
                 0 0 5px #b026ff,
                 0 0 10px #b026ff,
                 0 0 20px #b026ff,
@@ -52,182 +52,204 @@
         }
 
         .header h1 {
-            font-size: 2.5em;
-            color: #0ff;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid #0ff;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .card-purple {
-            border-color: #b026ff;
-            box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
         }
 
         .btn {
             background: transparent;
             border: 2px solid #0ff;
             color: #0ff;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 1rem;
             cursor: pointer;
-            font-size: 16px;
             transition: all 0.3s ease;
+            border-radius: 5px;
             margin: 5px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
         }
 
         .btn:hover {
             background: #0ff;
             color: #000;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
         }
 
         .btn-purple {
             border-color: #b026ff;
             color: #b026ff;
+            box-shadow: 0 0 10px rgba(176, 38, 255, 0.3);
         }
 
         .btn-purple:hover {
             background: #b026ff;
             color: #fff;
-            box-shadow: 0 0 20px rgba(176, 38, 255, 0.5);
+            box-shadow: 0 0 20px rgba(176, 38, 255, 0.8);
         }
 
         .btn-danger {
-            border-color: #ff0055;
-            color: #ff0055;
+            border-color: #ff2626;
+            color: #ff2626;
+            box-shadow: 0 0 10px rgba(255, 38, 38, 0.3);
         }
 
         .btn-danger:hover {
-            background: #ff0055;
+            background: #ff2626;
             color: #fff;
-            box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+            box-shadow: 0 0 20px rgba(255, 38, 38, 0.8);
         }
 
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            background: rgba(0, 0, 0, 0.5);
-            border: 2px solid #0ff;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 16px;
+        .input-group {
+            margin: 20px 0;
         }
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-        }
-
-        label {
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
             color: #0ff;
             font-weight: bold;
-            display: block;
-            margin-top: 15px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #0ff;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #0ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .card-purple {
+            border-color: #b026ff;
+            box-shadow: 0 0 20px rgba(176, 38, 255, 0.3);
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
-        .balance-display {
-            font-size: 2.5em;
+        .wallet-info {
             text-align: center;
-            color: #0ff;
-            margin: 20px 0;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-
-        .network-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 15px 0;
-        }
-
-        .network-btn {
-            padding: 8px 15px;
-            border: 1px solid #0ff;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 14px;
-        }
-
-        .network-btn.active {
-            background: #0ff;
-            color: #000;
-        }
-
-        .network-btn:hover {
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-        }
-
-        .seed-phrase {
-            background: rgba(0, 0, 0, 0.7);
             padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #b026ff;
-            margin: 15px 0;
-            word-break: break-all;
-            font-family: monospace;
-            font-size: 14px;
-            line-height: 1.8;
-            color: #b026ff;
-            text-shadow: 0 0 5px rgba(176, 38, 255, 0.5);
         }
 
-        .warning-text {
-            color: #ff0055;
-            font-size: 14px;
+        .balance {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: #0ff;
+        }
+
+        .address-display {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
             margin: 10px 0;
-            text-align: center;
+            word-break: break-all;
+            border: 1px solid #0ff;
+            cursor: pointer;
+        }
+
+        .address-display:hover {
+            background: rgba(0, 255, 255, 0.1);
         }
 
         .tabs {
             display: flex;
-            border-bottom: 2px solid #0ff;
-            margin-bottom: 20px;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
         }
 
-        .tab {
+        .tab-btn {
             padding: 10px 20px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
             cursor: pointer;
-            border: 2px solid transparent;
-            border-bottom: none;
+            border-radius: 5px;
             transition: all 0.3s ease;
         }
 
-        .tab.active {
-            border-color: #0ff;
-            background: rgba(0, 255, 255, 0.1);
-            border-radius: 10px 10px 0 0;
+        .tab-btn.active {
+            background: #0ff;
+            color: #000;
         }
 
-        .tab:hover {
-            color: #0ff;
+        .network-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
         }
 
-        #qrcode {
+        .network-badge {
+            background: #b026ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+        }
+
+        .qr-container {
             display: flex;
             justify-content: center;
             margin: 20px 0;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .seed-phrase {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #b026ff;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .seed-words {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .seed-word {
+            background: rgba(176, 38, 255, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #b026ff;
+            text-align: center;
+        }
+
+        .warning-text {
+            color: #ff2626;
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
         }
 
         .transaction-list {
@@ -236,62 +258,28 @@
         }
 
         .transaction-item {
-            padding: 10px;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
-            font-size: 14px;
-        }
-
-        .tx-hash {
-            color: #0ff;
-            word-break: break-all;
-        }
-
-        .copy-btn {
-            background: rgba(0, 255, 255, 0.2);
-            border: 1px solid #0ff;
-            color: #0ff;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            margin-left: 10px;
-        }
-
-        .copy-btn:hover {
-            background: #0ff;
-            color: #000;
-        }
-
-        .address-display {
             background: rgba(0, 0, 0, 0.5);
             padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #0ff;
-            word-break: break-all;
-            font-family: monospace;
             margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #0ff;
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
+        .transaction-item.sent {
+            border-left-color: #ff2626;
         }
 
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.5);
+        .transaction-item.received {
+            border-left-color: #00ff00;
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: #0ff;
-            border-radius: 4px;
-        }
-
-        .modal {
+        .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.8);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -299,468 +287,839 @@
         }
 
         .modal-content {
-            background: linear-gradient(135deg, #1a0a2e 0%, #0a0a0a 100%);
+            background: #1a0a2e;
             border: 2px solid #0ff;
-            border-radius: 15px;
+            border-radius: 10px;
             padding: 30px;
             max-width: 500px;
             width: 90%;
-            max-height: 80vh;
+            max-height: 90vh;
             overflow-y: auto;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
         }
 
         .close-modal {
-            float: right;
-            font-size: 24px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
             cursor: pointer;
-            color: #ff0055;
         }
 
-        .close-modal:hover {
-            color: #fff;
+        .networks-list {
+            margin: 20px 0;
+        }
+
+        .network-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #0ff;
+        }
+
+        .network-item button {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .welcome-screen h2 {
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: 2px solid #0ff;
+            color: #0ff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            right: 20px;
+            top: 80px;
+            background: #1a0a2e;
+            border: 2px solid #0ff;
+            border-radius: 5px;
+            padding: 10px;
+            z-index: 100;
+            min-width: 200px;
+        }
+
+        .menu-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: transparent;
+            border: 1px solid #0ff;
+            color: #0ff;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .menu-dropdown button:hover {
+            background: #0ff;
+            color: #000;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1 class="neon-glow">⚡ NeonWallet ⚡</h1>
-            <p style="color: #b026ff; margin-top: 10px;">Децентрализованный крипто-кошелек</p>
-        </div>
-
-        <!-- Welcome Screen -->
-        <div id="welcomeScreen" class="card">
-            <h2 class="neon-glow-purple" style="text-align: center; margin-bottom: 20px;">Добро пожаловать!</h2>
-            <p style="text-align: center; margin-bottom: 20px; color: #ccc;">Создайте новый кошелек или импортируйте существующий</p>
-            <div style="text-align: center;">
-                <button class="btn" onclick="showCreateWallet()">Создать новый кошелек</button>
-                <button class="btn btn-purple" onclick="showImportWallet()">Импортировать кошелек</button>
+        <!-- Приветственный экран -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="header">
+                <h1 class="neon-glow">NeonWallet</h1>
+                <p style="color: #b026ff;">Ваш крипто-кошелек будущего</p>
+            </div>
+            
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Добро пожаловать!</h2>
+                <p>Создайте новый кошелек или импортируйте существующий</p>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-purple" onclick="showCreateWallet()">Создать новый кошелек</button>
+                    <button class="btn" onclick="showImportWallet()">Импортировать кошелек</button>
+                </div>
             </div>
         </div>
 
-        <!-- Create Wallet Screen -->
-        <div id="createWalletScreen" class="card hidden">
-            <h2 class="neon-glow" style="text-align: center; margin-bottom: 15px;">Создание кошелька</h2>
-            <p style="text-align: center; color: #ccc; margin-bottom: 15px;">Ваша секретная фраза для восстановления:</p>
-            <div id="seedPhraseDisplay" class="seed-phrase"></div>
-            <p class="warning-text">⚠️ Сохраните эту фразу в безопасном месте! Никогда не передавайте её никому.</p>
-            <div style="text-align: center; margin-top: 20px;">
-                <button class="btn" onclick="copySeedPhrase()">📋 Копировать фразу</button>
-                <button class="btn btn-purple" onclick="confirmWalletCreation()">✅ Я сохранил фразу</button>
+        <!-- Экран создания кошелька -->
+        <div id="createWalletScreen" class="hidden">
+            <div class="header">
+                <h1 class="neon-glow">NeonWallet</h1>
             </div>
-            <button class="btn btn-danger" onclick="backToWelcome()" style="margin-top: 15px; width: 100%;">← Назад</button>
+            
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 20px;">Создание кошелька</h2>
+                
+                <div id="seedPhraseContainer" class="hidden">
+                    <div class="seed-phrase">
+                        <h3 class="neon-glow-purple">Ваша секретная фраза</h3>
+                        <p style="margin: 15px 0;">Запишите эти слова в точном порядке и храните в безопасном месте!</p>
+                        
+                        <div class="seed-words" id="seedWordsDisplay"></div>
+                        
+                        <p class="warning-text">⚠️ Никогда не передавайте свою сид-фразу никому!</p>
+                        
+                        <button class="btn btn-purple" onclick="confirmSeedPhrase()" style="margin-top: 20px;">Я сохранил фразу</button>
+                    </div>
+                </div>
+                
+                <div id="seedConfirmation" class="hidden">
+                    <h3>Подтвердите сид-фразу</h3>
+                    <p style="margin: 15px 0;">Введите слова в правильном порядке:</p>
+                    
+                    <div class="seed-words" id="seedConfirmationInputs"></div>
+                    
+                    <button class="btn btn-purple" onclick="verifySeedPhrase()" style="margin-top: 20px;">Подтвердить</button>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="backToWelcome()" style="margin-top: 20px;">Назад</button>
         </div>
 
-        <!-- Import Wallet Screen -->
-        <div id="importWalletScreen" class="card card-purple hidden">
-            <h2 class="neon-glow-purple" style="text-align: center; margin-bottom: 15px;">Импорт кошелька</h2>
-            <label>Сид-фраза (12 или 24 слова):</label>
-            <textarea id="importSeedPhrase" rows="4" placeholder="word1 word2 word3 ..."></textarea>
-            <label>Или приватный ключ:</label>
-            <input type="password" id="importPrivateKey" placeholder="0x...">
-            <div style="text-align: center; margin-top: 20px;">
-                <button class="btn btn-purple" onclick="importWallet()">🔓 Импортировать</button>
+        <!-- Экран импорта кошелька -->
+        <div id="importWalletScreen" class="hidden">
+            <div class="header">
+                <h1 class="neon-glow">NeonWallet</h1>
             </div>
-            <button class="btn btn-danger" onclick="backToWelcome()" style="margin-top: 15px; width: 100%;">← Назад</button>
+            
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 20px;">Импорт кошелька</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchImportTab('seed')">Seed-фраза</button>
+                    <button class="tab-btn" onclick="switchImportTab('privatekey')">Приватный ключ</button>
+                </div>
+                
+                <div id="importBySeed">
+                    <div class="input-group">
+                        <label>Введите seed-фразу (12 или 24 слова)</label>
+                        <textarea id="importSeedInput" rows="4" placeholder="word1 word2 word3 ..."></textarea>
+                    </div>
+                    <button class="btn btn-purple" onclick="importBySeed()" style="width: 100%;">Импортировать</button>
+                </div>
+                
+                <div id="importByPrivateKey" class="hidden">
+                    <div class="input-group">
+                        <label>Введите приватный ключ</label>
+                        <input type="password" id="importPrivateKeyInput" placeholder="0x...">
+                    </div>
+                    <button class="btn btn-purple" onclick="importByPrivateKey()" style="width: 100%;">Импортировать</button>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="backToWelcome()" style="margin-top: 20px;">Назад</button>
         </div>
 
-        <!-- Main Wallet Screen -->
-        <div id="walletScreen" class="hidden">
+        <!-- Основной интерфейс кошелька -->
+        <div id="walletDashboard" class="hidden">
+            <div class="dashboard-header">
+                <div class="network-selector">
+                    <span class="network-badge" id="currentNetworkBadge">Ethereum</span>
+                    <button class="menu-btn" onclick="toggleNetworkMenu()">Сменить сеть ▼</button>
+                </div>
+                <button class="menu-btn" onclick="toggleMenu()">☰ Меню</button>
+            </div>
+            
+            <!-- Выпадающее меню -->
+            <div id="menuDropdown" class="menu-dropdown hidden">
+                <button onclick="showReceiveModal()">Получить</button>
+                <button onclick="showSendModal()">Отправить</button>
+                <button onclick="showNetworksModal()">Управление сетями</button>
+                <button onclick="exportPrivateKey()">Экспорт ключа</button>
+                <button class="btn-danger" style="border-color: #ff2626; color: #ff2626;" onclick="clearWallet()">Удалить кошелек</button>
+            </div>
+            
+            <!-- Выпадающий список сетей -->
+            <div id="networkDropdown" class="menu-dropdown hidden" style="top: 120px;">
+                <div id="networkListContainer"></div>
+                <button onclick="showAddNetworkModal()" style="margin-top: 10px; border-color: #00ff00; color: #00ff00;">+ Добавить сеть</button>
+            </div>
+            
+            <div class="card wallet-info">
+                <h3>Баланс</h3>
+                <div class="balance" id="balanceDisplay">0.0000</div>
+                <div class="address-display" onclick="copyAddress()" title="Нажмите для копирования">
+                    <span id="addressDisplay">0x...</span>
+                </div>
+                <button class="btn btn-purple" onclick="copyAddress()">Копировать адрес</button>
+            </div>
+            
             <div class="tabs">
-                <div class="tab active" onclick="switchTab('overview')">Обзор</div>
-                <div class="tab" onclick="switchTab('send')">Отправить</div>
-                <div class="tab" onclick="switchTab('receive')">Получить</div>
-                <div class="tab" onclick="switchTab('networks')">Сети</div>
-                <div class="tab" onclick="switchTab('settings')">Настройки</div>
+                <button class="tab-btn active" onclick="switchTab('send')">Отправить</button>
+                <button class="tab-btn" onclick="switchTab('receive')">Получить</button>
+                <button class="tab-btn" onclick="switchTab('history')">История</button>
             </div>
-
-            <!-- Overview Tab -->
-            <div id="overviewTab" class="card">
-                <h3 style="color: #0ff;">Баланс</h3>
-                <div class="balance-display" id="balanceDisplay">0.0000</div>
-                <div style="text-align: center; color: #ccc;" id="tokenSymbol">ETH</div>
-                
-                <label>Адрес кошелька:</label>
-                <div class="address-display">
-                    <span id="walletAddress">0x...</span>
-                    <button class="copy-btn" onclick="copyAddress()">📋</button>
-                </div>
-
-                <label>Выберите сеть:</label>
-                <div class="network-selector" id="networkSelector"></div>
-
-                <h3 style="color: #b026ff; margin-top: 20px;">История транзакций</h3>
-                <div class="transaction-list" id="transactionList">
-                    <p style="text-align: center; color: #666;">Нет транзакций</p>
-                </div>
-            </div>
-
-            <!-- Send Tab -->
-            <div id="sendTab" class="card hidden">
-                <h3 class="neon-glow">Отправить средства</h3>
-                <label>Адрес получателя:</label>
-                <input type="text" id="sendAddress" placeholder="0x...">
-                <label>Сумма:</label>
-                <input type="number" id="sendAmount" placeholder="0.00" step="0.000001">
-                <label>Комиссия (Gwei):</label>
-                <input type="number" id="gasPrice" value="20" step="1">
-                <button class="btn" onclick="sendTransaction()" style="width: 100%; margin-top: 15px;">🚀 Отправить</button>
-            </div>
-
-            <!-- Receive Tab -->
-            <div id="receiveTab" class="card card-purple hidden">
-                <h3 class="neon-glow-purple" style="text-align: center;">Получить средства</h3>
-                <div id="qrcode"></div>
-                <p style="text-align: center; color: #ccc;">Отсканируйте QR-код или скопируйте адрес</p>
-                <div class="address-display">
-                    <span id="receiveAddress">0x...</span>
-                    <button class="copy-btn" onclick="copyReceiveAddress()">📋</button>
+            
+            <div id="sendTab">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Отправить криптовалюту</h3>
+                    
+                    <div class="input-group">
+                        <label>Адрес получателя</label>
+                        <input type="text" id="sendAddress" placeholder="0x...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Сумма (ETH)</label>
+                        <input type="number" id="sendAmount" placeholder="0.00" step="0.0001">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Цена газа (Gwei)</label>
+                        <input type="number" id="gasPrice" placeholder="20" value="20">
+                    </div>
+                    
+                    <button class="btn btn-purple" onclick="sendTransaction()" style="width: 100%;">Отправить</button>
                 </div>
             </div>
-
-            <!-- Networks Tab -->
-            <div id="networksTab" class="card hidden">
-                <h3 class="neon-glow">Управление сетями</h3>
-                
-                <h4 style="color: #0ff; margin-top: 15px;">Предустановленные сети:</h4>
-                <div id="presetNetworksList"></div>
-
-                <h4 style="color: #b026ff; margin-top: 20px;">Добавить кастомную сеть:</h4>
-                <label>Название сети:</label>
-                <input type="text" id="customNetworkName" placeholder="My Network">
-                <label>RPC URL:</label>
-                <input type="text" id="customNetworkRpc" placeholder="https://...">
-                <label>Chain ID:</label>
-                <input type="number" id="customNetworkChainId" placeholder="1">
-                <label>Символ токена:</label>
-                <input type="text" id="customNetworkSymbol" placeholder="ETH" maxlength="10">
-                <label>Block Explorer URL (опционально):</label>
-                <input type="text" id="customNetworkExplorer" placeholder="https://...">
-                <button class="btn btn-purple" onclick="addCustomNetwork()" style="width: 100%; margin-top: 15px;">➕ Добавить сеть</button>
-
-                <h4 style="color: #ff0055; margin-top: 20px;">Ваши кастомные сети:</h4>
-                <div id="customNetworksList"></div>
-            </div>
-
-            <!-- Settings Tab -->
-            <div id="settingsTab" class="card card-purple hidden">
-                <h3 class="neon-glow-purple">Настройки</h3>
-                
-                <label>Текущий адрес:</label>
-                <div class="address-display" id="settingsAddress">0x...</div>
-
-                <button class="btn btn-danger" onclick="exportPrivateKey()" style="width: 100%; margin-top: 15px;">🔑 Экспортировать приватный ключ</button>
-                <button class="btn btn-danger" onclick="clearWallet()" style="width: 100%; margin-top: 10px;">🗑️ Удалить кошелек</button>
-                
-                <div style="margin-top: 20px; padding: 15px; background: rgba(176, 38, 255, 0.1); border-radius: 10px; border: 1px solid #b026ff;">
-                    <p style="color: #b026ff; font-size: 12px;">
-                        ⚠️ Внимание: Это демонстрационная версия кошелька. 
-                        Перед использованием в основной сети протестируйте все функции в тестовой сети.
-                        Храните свои сид-фразы и приватные ключи в безопасности!
+            
+            <div id="receiveTab" class="hidden">
+                <div class="card">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Получить криптовалюту</h3>
+                    
+                    <div class="qr-container" id="qrCodeContainer"></div>
+                    
+                    <div class="address-display" onclick="copyReceiveAddress()" title="Нажмите для копирования">
+                        <span id="receiveAddressDisplay">0x...</span>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 15px; color: #b026ff;">
+                        Отправляйте только ETH и токены ERC-20 на этот адрес
                     </p>
+                </div>
+            </div>
+            
+            <div id="historyTab" class="hidden">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">История транзакций</h3>
+                    
+                    <div class="transaction-list" id="transactionList">
+                        <p style="text-align: center; color: #888;">Нет транзакций</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal for private key export -->
-    <div id="privateKeyModal" class="modal hidden">
+    <!-- Модальное окно для получения -->
+    <div id="receiveModal" class="modal-overlay hidden">
         <div class="modal-content">
-            <span class="close-modal" onclick="closePrivateKeyModal()">&times;</span>
-            <h3 class="neon-glow-purple" style="text-align: center;">Приватный ключ</h3>
+            <div class="modal-header">
+                <h2>Получить средства</h2>
+                <button class="close-modal" onclick="closeModal('receiveModal')">×</button>
+            </div>
+            
+            <div class="qr-container" id="modalQrCode"></div>
+            
+            <div class="address-display" onclick="copyReceiveAddress()">
+                <span id="modalAddressDisplay">0x...</span>
+            </div>
+            
+            <button class="btn btn-purple" onclick="copyReceiveAddress()" style="width: 100%; margin-top: 15px;">Копировать адрес</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отправки -->
+    <div id="sendModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Отправить средства</h2>
+                <button class="close-modal" onclick="closeModal('sendModal')">×</button>
+            </div>
+            
+            <div class="input-group">
+                <label>Адрес получателя</label>
+                <input type="text" id="modalSendAddress" placeholder="0x...">
+            </div>
+            
+            <div class="input-group">
+                <label>Сумма (ETH)</label>
+                <input type="number" id="modalSendAmount" placeholder="0.00" step="0.0001">
+            </div>
+            
+            <div class="input-group">
+                <label>Цена газа (Gwei)</label>
+                <input type="number" id="modalGasPrice" placeholder="20" value="20">
+            </div>
+            
+            <button class="btn btn-purple" onclick="sendTransactionFromModal()" style="width: 100%;">Отправить</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно управления сетями -->
+    <div id="networksModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Управление сетями</h2>
+                <button class="close-modal" onclick="closeModal('networksModal')">×</button>
+            </div>
+            
+            <div class="networks-list" id="networksListModal"></div>
+            
+            <button class="btn btn-purple" onclick="showAddNetworkModal(); closeModal('networksModal')" style="width: 100%;">+ Добавить сеть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления сети -->
+    <div id="addNetworkModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добавить сеть</h2>
+                <button class="close-modal" onclick="closeModal('addNetworkModal')">×</button>
+            </div>
+            
+            <div class="input-group">
+                <label>Название сети</label>
+                <input type="text" id="newNetworkName" placeholder="My Network">
+            </div>
+            
+            <div class="input-group">
+                <label>RPC URL</label>
+                <input type="text" id="newNetworkRpc" placeholder="https://rpc.example.com">
+            </div>
+            
+            <div class="input-group">
+                <label>Chain ID</label>
+                <input type="number" id="newNetworkChainId" placeholder="1">
+            </div>
+            
+            <div class="input-group">
+                <label>Символ валюты</label>
+                <input type="text" id="newNetworkSymbol" placeholder="ETH" maxlength="10">
+            </div>
+            
+            <button class="btn btn-purple" onclick="addCustomNetwork()" style="width: 100%;">Добавить</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно экспорта приватного ключа -->
+    <div id="privateKeyModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Приватный ключ</h2>
+                <button class="close-modal" onclick="closeModal('privateKeyModal')">×</button>
+            </div>
+            
             <p class="warning-text">⚠️ Никогда не передавайте свой приватный ключ!</p>
-            <div id="privateKeyDisplay" class="seed-phrase" style="border-color: #ff0055; color: #ff0055;"></div>
-            <button class="btn" onclick="copyPrivateKey()" style="width: 100%;">📋 Копировать</button>
+            
+            <div class="input-group">
+                <label>Ваш приватный ключ:</label>
+                <div class="address-display" id="privateKeyDisplay" style="font-family: monospace; font-size: 0.8rem;"></div>
+            </div>
+            
+            <button class="btn btn-purple" onclick="copyPrivateKey()" style="width: 100%;">Копировать</button>
         </div>
     </div>
 
     <script>
-        // Предустановленные сети
-        const presetNetworks = [
-            { name: 'Ethereum', rpc: 'https://mainnet.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161', chainId: 1, symbol: 'ETH', explorer: 'https://etherscan.io' },
-            { name: 'BSC', rpc: 'https://bsc-dataseed.bnbchain.org', chainId: 56, symbol: 'BNB', explorer: 'https://bscscan.com' },
-            { name: 'Polygon', rpc: 'https://polygon-rpc.com', chainId: 137, symbol: 'MATIC', explorer: 'https://polygonscan.com' },
-            { name: 'Avalanche', rpc: 'https://api.avax.network/ext/bc/C/rpc', chainId: 43114, symbol: 'AVAX', explorer: 'https://snowtrace.io' },
-            { name: 'Arbitrum', rpc: 'https://arb1.arbitrum.io/rpc', chainId: 42161, symbol: 'ETH', explorer: 'https://arbiscan.io' },
-            { name: 'Optimism', rpc: 'https://mainnet.optimism.io', chainId: 10, symbol: 'ETH', explorer: 'https://optimistic.etherscan.io' },
-            { name: 'Ethereum Sepolia', rpc: 'https://sepolia.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161', chainId: 11155111, symbol: 'SepoliaETH', explorer: 'https://sepolia.etherscan.io' }
-        ];
-
+        // Глобальные переменные
         let wallet = null;
-        let provider = null;
-        let currentNetwork = presetNetworks[0];
+        let currentNetwork = null;
+        let generatedSeed = '';
+        
+        // Предустановленные сети
+        const defaultNetworks = [
+            { name: 'Ethereum', rpc: 'https://mainnet.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161', chainId: 1, symbol: 'ETH' },
+            { name: 'BSC', rpc: 'https://bsc-dataseed.binance.org/', chainId: 56, symbol: 'BNB' },
+            { name: 'Polygon', rpc: 'https://polygon-rpc.com/', chainId: 137, symbol: 'MATIC' },
+            { name: 'Avalanche', rpc: 'https://api.avax.network/ext/bc/C/rpc', chainId: 43114, symbol: 'AVAX' },
+            { name: 'Arbitrum', rpc: 'https://arb1.arbitrum.io/rpc', chainId: 42161, symbol: 'ETH' },
+            { name: 'Optimism', rpc: 'https://mainnet.optimism.io', chainId: 10, symbol: 'ETH' },
+            { name: 'Base', rpc: 'https://mainnet.base.org', chainId: 8453, symbol: 'ETH' }
+        ];
+        
         let customNetworks = JSON.parse(localStorage.getItem('customNetworks') || '[]');
-
+        
+        function getAllNetworks() {
+            return [...defaultNetworks, ...customNetworks];
+        }
+        
         // Инициализация
         function init() {
-            if (localStorage.getItem('walletData')) {
-                loadWallet();
+            console.log('NeonWallet загружается...');
+            console.log('ethers доступен:', typeof ethers !== 'undefined');
+            console.log('QRCode доступен:', typeof QRCode !== 'undefined');
+            
+            // Проверяем наличие сохраненного кошелька
+            const savedWallet = localStorage.getItem('walletData');
+            const savedNetwork = localStorage.getItem('currentNetwork');
+            
+            if (savedWallet) {
+                try {
+                    wallet = new ethers.Wallet(savedWallet);
+                    currentNetwork = savedNetwork ? JSON.parse(savedNetwork) : defaultNetworks[0];
+                    showDashboard();
+                } catch (error) {
+                    console.error('Ошибка загрузки кошелька:', error);
+                    localStorage.removeItem('walletData');
+                }
+            } else {
+                document.getElementById('welcomeScreen').classList.remove('hidden');
             }
-            renderNetworkSelector();
-            renderNetworksList();
+            
+            updateNetworkDisplay();
         }
-
-        // Показать экран создания кошелька
+        
+        // Переключение между экранами
         function showCreateWallet() {
             document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('importWalletScreen').classList.add('hidden');
             document.getElementById('createWalletScreen').classList.remove('hidden');
             
-            const mnemonic = ethers.Wallet.createRandom().mnemonic.phrase;
-            document.getElementById('seedPhraseDisplay').textContent = mnemonic;
-            window.tempMnemonic = mnemonic;
+            generateNewWallet();
         }
-
-        // Копировать сид-фразу
-        function copySeedPhrase() {
-            const seedPhrase = document.getElementById('seedPhraseDisplay').textContent;
-            navigator.clipboard.writeText(seedPhrase);
-            alert('Сид-фраза скопирована в буфер обмена!');
-        }
-
-        // Подтвердить создание кошелька
-        function confirmWalletCreation() {
-            if (!window.tempMnemonic) return;
-            
-            wallet = ethers.Wallet.fromMnemonic(window.tempMnemonic);
-            saveWallet();
-            
-            document.getElementById('createWalletScreen').classList.add('hidden');
-            showWalletScreen();
-        }
-
-        // Показать экран импорта
+        
         function showImportWallet() {
             document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('createWalletScreen').classList.add('hidden');
             document.getElementById('importWalletScreen').classList.remove('hidden');
         }
-
-        // Импортировать кошелек
-        function importWallet() {
-            const seedPhrase = document.getElementById('importSeedPhrase').value.trim();
-            const privateKey = document.getElementById('importPrivateKey').value.trim();
-
-            try {
-                if (seedPhrase) {
-                    wallet = ethers.Wallet.fromMnemonic(seedPhrase);
-                } else if (privateKey) {
-                    wallet = new ethers.Wallet(privateKey);
-                } else {
-                    alert('Введите сид-фразу или приватный ключ');
-                    return;
-                }
-
-                saveWallet();
-                document.getElementById('importWalletScreen').classList.add('hidden');
-                showWalletScreen();
-            } catch (error) {
-                alert('Ошибка импорта: ' + error.message);
-            }
-        }
-
-        // Вернуться на главный экран
+        
         function backToWelcome() {
             document.getElementById('createWalletScreen').classList.add('hidden');
             document.getElementById('importWalletScreen').classList.add('hidden');
             document.getElementById('welcomeScreen').classList.remove('hidden');
         }
-
-        // Сохранить кошелек
-        function saveWallet() {
-            const walletData = {
-                address: wallet.address,
-                encrypted: true // В реальной версии здесь было бы зашифрованное хранилище
-            };
-            localStorage.setItem('walletData', JSON.stringify(walletData));
-            localStorage.setItem('walletAddress', wallet.address);
-        }
-
-        // Загрузить кошелек
-        function loadWallet() {
-            const address = localStorage.getItem('walletAddress');
-            if (address) {
-                // Для демо создаем случайный wallet с тем же адресом (в реальности нужна расшифровка)
-                wallet = ethers.Wallet.createRandom();
-                showWalletScreen();
+        
+        // Генерация нового кошелька
+        function generateNewWallet() {
+            try {
+                const newWallet = ethers.Wallet.createRandom();
+                generatedSeed = newWallet.mnemonic.phrase;
+                wallet = newWallet;
+                
+                // Отображаем сид-фразу
+                const words = generatedSeed.split(' ');
+                const seedWordsDiv = document.getElementById('seedWordsDisplay');
+                seedWordsDiv.innerHTML = '';
+                
+                words.forEach((word, index) => {
+                    const wordDiv = document.createElement('div');
+                    wordDiv.className = 'seed-word';
+                    wordDiv.textContent = `${index + 1}. ${word}`;
+                    seedWordsDiv.appendChild(wordDiv);
+                });
+                
+                document.getElementById('seedPhraseContainer').classList.remove('hidden');
+                document.getElementById('seedConfirmation').classList.add('hidden');
+            } catch (error) {
+                alert('Ошибка создания кошелька: ' + error.message);
+                console.error(error);
             }
         }
-
-        // Показать главный экран кошелька
-        function showWalletScreen() {
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('walletScreen').classList.remove('hidden');
+        
+        function confirmSeedPhrase() {
+            const words = generatedSeed.split(' ');
+            const confirmationDiv = document.getElementById('seedConfirmationInputs');
+            confirmationDiv.innerHTML = '';
             
-            updateWalletInfo();
-            switchTab('overview');
+            // Создаем поля для подтверждения (перемешиваем порядок)
+            const indices = Array.from({length: words.length}, (_, i) => i);
+            const shuffledIndices = indices.sort(() => Math.random() - 0.5).slice(0, Math.min(6, words.length));
+            
+            shuffledIndices.forEach(index => {
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'input-group';
+                inputGroup.innerHTML = `
+                    <label>Слово #${index + 1}</label>
+                    <input type="text" data-index="${index}" placeholder="Введите слово">
+                `;
+                confirmationDiv.appendChild(inputGroup);
+            });
+            
+            document.getElementById('seedPhraseContainer').classList.add('hidden');
+            document.getElementById('seedConfirmation').classList.remove('hidden');
         }
-
-        // Обновить информацию о кошельке
-        async function updateWalletInfo() {
+        
+        function verifySeedPhrase() {
+            const inputs = document.querySelectorAll('#seedConfirmationInputs input');
+            const words = generatedSeed.split(' ');
+            let isCorrect = true;
+            
+            inputs.forEach(input => {
+                const index = parseInt(input.dataset.index);
+                if (input.value.trim().toLowerCase() !== words[index].toLowerCase()) {
+                    isCorrect = false;
+                    input.style.borderColor = '#ff2626';
+                } else {
+                    input.style.borderColor = '#00ff00';
+                }
+            });
+            
+            if (isCorrect) {
+                saveWallet();
+            } else {
+                alert('Некоторые слова введены неверно. Попробуйте еще раз.');
+            }
+        }
+        
+        // Импорт кошелька
+        function switchImportTab(tab) {
+            const tabs = document.querySelectorAll('#importWalletScreen .tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'seed') {
+                tabs[0].classList.add('active');
+                document.getElementById('importBySeed').classList.remove('hidden');
+                document.getElementById('importByPrivateKey').classList.add('hidden');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('importBySeed').classList.add('hidden');
+                document.getElementById('importByPrivateKey').classList.remove('hidden');
+            }
+        }
+        
+        function importBySeed() {
+            const seedInput = document.getElementById('importSeedInput').value.trim();
+            
+            if (!seedInput) {
+                alert('Введите seed-фразу');
+                return;
+            }
+            
+            try {
+                wallet = ethers.Wallet.fromMnemonic(seedInput);
+                saveWallet();
+            } catch (error) {
+                alert('Неверная seed-фраза: ' + error.message);
+            }
+        }
+        
+        function importByPrivateKey() {
+            const privateKey = document.getElementById('importPrivateKeyInput').value.trim();
+            
+            if (!privateKey) {
+                alert('Введите приватный ключ');
+                return;
+            }
+            
+            try {
+                wallet = new ethers.Wallet(privateKey);
+                saveWallet();
+            } catch (error) {
+                alert('Неверный приватный ключ: ' + error.message);
+            }
+        }
+        
+        // Сохранение кошелька
+        function saveWallet() {
             if (!wallet) return;
-
-            const address = wallet.address;
-            document.getElementById('walletAddress').textContent = address;
-            document.getElementById('receiveAddress').textContent = address;
-            document.getElementById('settingsAddress').textContent = address;
-
+            
+            localStorage.setItem('walletData', wallet.privateKey);
+            localStorage.setItem('walletAddress', wallet.address);
+            
+            if (!currentNetwork) {
+                currentNetwork = defaultNetworks[0];
+                localStorage.setItem('currentNetwork', JSON.stringify(currentNetwork));
+            }
+            
+            showDashboard();
+        }
+        
+        // Показать дашборд
+        function showDashboard() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('createWalletScreen').classList.add('hidden');
+            document.getElementById('importWalletScreen').classList.add('hidden');
+            document.getElementById('walletDashboard').classList.remove('hidden');
+            
+            updateAddressDisplay();
+            updateBalance();
+            renderNetworkSelector();
+            loadTransactions();
+        }
+        
+        // Обновление отображения адреса
+        function updateAddressDisplay() {
+            if (!wallet) return;
+            
+            const shortAddress = wallet.address.substring(0, 6) + '...' + wallet.address.substring(wallet.address.length - 4);
+            document.getElementById('addressDisplay').textContent = shortAddress;
+            document.getElementById('receiveAddressDisplay').textContent = wallet.address;
+            
             // Генерация QR-кода
-            document.getElementById('qrcode').innerHTML = '';
-            new QRCode(document.getElementById('qrcode'), {
-                text: address,
+            const qrContainer = document.getElementById('qrCodeContainer');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+                text: wallet.address,
+                width: 200,
+                height: 200,
+                colorDark: '#000000',
+                colorLight: '#ffffff'
+            });
+        }
+        
+        // Обновление баланса
+        async function updateBalance() {
+            if (!wallet || !currentNetwork) return;
+            
+            try {
+                const provider = new ethers.providers.JsonRpcProvider(currentNetwork.rpc);
+                const balance = await provider.getBalance(wallet.address);
+                const balanceInEth = ethers.utils.formatEther(balance);
+                document.getElementById('balanceDisplay').textContent = parseFloat(balanceInEth).toFixed(4) + ' ' + currentNetwork.symbol;
+            } catch (error) {
+                console.error('Ошибка получения баланса:', error);
+                document.getElementById('balanceDisplay').textContent = 'Ошибка';
+            }
+        }
+        
+        // Обновление отображения сети
+        function updateNetworkDisplay() {
+            if (currentNetwork) {
+                document.getElementById('currentNetworkBadge').textContent = currentNetwork.name;
+            }
+        }
+        
+        // Рендеринг селектора сетей
+        function renderNetworkSelector() {
+            const container = document.getElementById('networkListContainer');
+            container.innerHTML = '';
+            
+            const networks = getAllNetworks();
+            networks.forEach(network => {
+                const btn = document.createElement('button');
+                btn.textContent = network.name + ' (' + network.symbol + ')';
+                btn.onclick = () => switchNetwork(network);
+                
+                if (currentNetwork && currentNetwork.name === network.name) {
+                    btn.style.background = '#0ff';
+                    btn.style.color = '#000';
+                }
+                
+                container.appendChild(btn);
+            });
+        }
+        
+        // Переключение сети
+        function switchNetwork(network) {
+            currentNetwork = network;
+            localStorage.setItem('currentNetwork', JSON.stringify(network));
+            updateNetworkDisplay();
+            updateBalance();
+            toggleNetworkMenu();
+        }
+        
+        // Управление меню
+        function toggleMenu() {
+            const menu = document.getElementById('menuDropdown');
+            const networkMenu = document.getElementById('networkDropdown');
+            networkMenu.classList.add('hidden');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleNetworkMenu() {
+            const menu = document.getElementById('networkDropdown');
+            const mainMenu = document.getElementById('menuDropdown');
+            mainMenu.classList.add('hidden');
+            menu.classList.toggle('hidden');
+            renderNetworkSelector();
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+        
+        // Переключение табов
+        function switchTab(tabName) {
+            const tabs = ['send', 'receive', 'history'];
+            tabs.forEach(tab => {
+                document.getElementById(tab + 'Tab').classList.add('hidden');
+            });
+            
+            document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            event.target.classList.add('active');
+            
+            if (tabName === 'receive' && wallet) {
+                updateAddressDisplay();
+            } else if (tabName === 'history') {
+                loadTransactions();
+            }
+        }
+        
+        // Модальные окна
+        function showReceiveModal() {
+            if (!wallet) return;
+            
+            document.getElementById('modalAddressDisplay').textContent = wallet.address;
+            
+            const qrContainer = document.getElementById('modalQrCode');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+                text: wallet.address,
                 width: 200,
                 height: 200
             });
-
-            await updateBalance();
+            
+            document.getElementById('receiveModal').classList.remove('hidden');
+            toggleMenu();
         }
-
-        // Обновить баланс
-        async function updateBalance() {
-            if (!wallet || !provider) return;
-
-            try {
-                provider = new ethers.providers.JsonRpcProvider(currentNetwork.rpc);
-                const balance = await provider.getBalance(wallet.address);
-                const balanceEth = ethers.utils.formatEther(balance);
-                document.getElementById('balanceDisplay').textContent = parseFloat(balanceEth).toFixed(4);
-                document.getElementById('tokenSymbol').textContent = currentNetwork.symbol;
-            } catch (error) {
-                console.error('Ошибка получения баланса:', error);
-                document.getElementById('balanceDisplay').textContent = '0.0000';
-            }
+        
+        function showSendModal() {
+            document.getElementById('sendModal').classList.remove('hidden');
+            toggleMenu();
         }
-
-        // Переключение вкладок
-        function switchTab(tabName) {
-            const tabs = ['overview', 'send', 'receive', 'networks', 'settings'];
-            tabs.forEach(tab => {
-                document.getElementById(tab + 'Tab').classList.add('hidden');
-                document.querySelectorAll('.tab')[tabs.indexOf(tab)].classList.remove('active');
+        
+        function showNetworksModal() {
+            const container = document.getElementById('networksListModal');
+            container.innerHTML = '';
+            
+            const networks = getAllNetworks();
+            networks.forEach(network => {
+                const item = document.createElement('div');
+                item.className = 'network-item';
+                item.innerHTML = `
+                    <span>${network.name} (${network.symbol})</span>
+                    <button class="btn" onclick="switchNetwork(${JSON.stringify(network).replace(/"/g, '&quot;')})">Выбрать</button>
+                `;
+                container.appendChild(item);
             });
-
-            document.getElementById(tabName + 'Tab').classList.remove('hidden');
-            document.querySelectorAll('.tab')[tabs.indexOf(tabName)].classList.add('active');
-
-            if (tabName === 'receive') {
-                updateWalletInfo();
-            } else if (tabName === 'overview') {
-                updateBalance();
-            }
-        }
-
-        // Рендеринг селектора сетей
-        function renderNetworkSelector() {
-            const container = document.getElementById('networkSelector');
-            const allNetworks = [...presetNetworks, ...customNetworks];
             
-            container.innerHTML = allNetworks.map((network, index) => `
-                <button class="network-btn ${network.name === currentNetwork.name ? 'active' : ''}" 
-                        onclick="switchNetwork(${index >= presetNetworks.length ? 'presetNetworks.length + ' + (index - presetNetworks.length) : index})">
-                    ${network.name}
-                </button>
-            `).join('');
+            document.getElementById('networksModal').classList.remove('hidden');
+            toggleMenu();
         }
-
-        // Переключение сети
-        async function switchNetwork(index) {
-            const allNetworks = [...presetNetworks, ...customNetworks];
-            if (index >= presetNetworks.length) {
-                currentNetwork = customNetworks[index - presetNetworks.length];
-            } else {
-                currentNetwork = presetNetworks[index];
-            }
-            
-            renderNetworkSelector();
-            await updateBalance();
+        
+        function showAddNetworkModal() {
+            document.getElementById('addNetworkModal').classList.remove('hidden');
         }
-
-        // Рендеринг списка сетей
-        function renderNetworksList() {
-            const presetContainer = document.getElementById('presetNetworksList');
-            presetContainer.innerHTML = presetNetworks.map((network, index) => `
-                <div class="network-btn ${currentNetwork.name === network.name ? 'active' : ''}" 
-                     style="margin: 5px; display: inline-block;"
-                     onclick="switchNetwork(${index})">
-                    ${network.name} (${network.symbol}) - Chain ID: ${network.chainId}
-                </div>
-            `).join('');
-
-            const customContainer = document.getElementById('customNetworksList');
-            if (customNetworks.length === 0) {
-                customContainer.innerHTML = '<p style="color: #666; text-align: center;">Нет кастомных сетей</p>';
-            } else {
-                customContainer.innerHTML = customNetworks.map((network, index) => `
-                    <div class="card" style="padding: 15px; margin: 10px 0;">
-                        <strong style="color: #0ff;">${network.name}</strong><br>
-                        RPC: ${network.rpc}<br>
-                        Chain ID: ${network.chainId}<br>
-                        Symbol: ${network.symbol}<br>
-                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px; margin-top: 10px;" 
-                                onclick="removeCustomNetwork(${index})">🗑️ Удалить</button>
-                        <button class="network-btn" style="margin-top: 10px;" onclick="switchNetwork(${presetNetworks.length + index})">
-                            Использовать
-                        </button>
-                    </div>
-                `).join('');
-            }
-        }
-
+        
         // Добавление кастомной сети
         function addCustomNetwork() {
-            const name = document.getElementById('customNetworkName').value.trim();
-            const rpc = document.getElementById('customNetworkRpc').value.trim();
-            const chainId = parseInt(document.getElementById('customNetworkChainId').value);
-            const symbol = document.getElementById('customNetworkSymbol').value.trim() || 'ETH';
-            const explorer = document.getElementById('customNetworkExplorer').value.trim();
-
+            const name = document.getElementById('newNetworkName').value.trim();
+            const rpc = document.getElementById('newNetworkRpc').value.trim();
+            const chainId = parseInt(document.getElementById('newNetworkChainId').value);
+            const symbol = document.getElementById('newNetworkSymbol').value.trim() || 'ETH';
+            
             if (!name || !rpc || !chainId) {
-                alert('Заполните обязательные поля: название, RPC URL и Chain ID');
+                alert('Заполните все обязательные поля');
                 return;
             }
-
-            const newNetwork = { name, rpc, chainId, symbol, explorer };
+            
+            const newNetwork = { name, rpc, chainId, symbol };
             customNetworks.push(newNetwork);
             localStorage.setItem('customNetworks', JSON.stringify(customNetworks));
             
             // Очистка полей
-            document.getElementById('customNetworkName').value = '';
-            document.getElementById('customNetworkRpc').value = '';
-            document.getElementById('customNetworkChainId').value = '';
-            document.getElementById('customNetworkSymbol').value = '';
-            document.getElementById('customNetworkExplorer').value = '';
-
-            renderNetworksList();
-            renderNetworkSelector();
+            document.getElementById('newNetworkName').value = '';
+            document.getElementById('newNetworkRpc').value = '';
+            document.getElementById('newNetworkChainId').value = '';
+            document.getElementById('newNetworkSymbol').value = '';
+            
+            closeModal('addNetworkModal');
             alert('Сеть добавлена!');
+            
+            // Переключаемся на новую сеть
+            switchNetwork(newNetwork);
         }
-
-        // Удаление кастомной сети
-        function removeCustomNetwork(index) {
-            if (confirm('Вы уверены, что хотите удалить эту сеть?')) {
-                customNetworks.splice(index, 1);
-                localStorage.setItem('customNetworks', JSON.stringify(customNetworks));
-                renderNetworksList();
-                renderNetworkSelector();
-            }
-        }
-
+        
         // Отправка транзакции
         async function sendTransaction() {
             const address = document.getElementById('sendAddress').value.trim();
             const amount = document.getElementById('sendAmount').value;
             const gasPrice = document.getElementById('gasPrice').value;
-
+            
             if (!address || !amount || !wallet) {
                 alert('Заполните все поля');
                 return;
             }
-
+            
             if (!ethers.utils.isAddress(address)) {
                 alert('Некорректный адрес получателя');
                 return;
             }
-
+            
             try {
-                provider = new ethers.providers.JsonRpcProvider(currentNetwork.rpc);
+                const provider = new ethers.providers.JsonRpcProvider(currentNetwork.rpc);
                 const signer = wallet.connect(provider);
                 
                 const tx = {
@@ -768,11 +1127,11 @@
                     value: ethers.utils.parseEther(amount),
                     gasPrice: ethers.utils.parseUnits(gasPrice, 'gwei')
                 };
-
+                
                 const transaction = await signer.sendTransaction(tx);
                 alert('Транзакция отправлена!\nHash: ' + transaction.hash);
                 
-                // Сохранение в историю (локально)
+                // Сохранение в историю
                 const transactions = JSON.parse(localStorage.getItem('transactions_' + wallet.address) || '[]');
                 transactions.unshift({
                     hash: transaction.hash,
@@ -782,57 +1141,110 @@
                     network: currentNetwork.name
                 });
                 localStorage.setItem('transactions_' + wallet.address, JSON.stringify(transactions));
-
-                // Очистка полей
+                
                 document.getElementById('sendAddress').value = '';
                 document.getElementById('sendAmount').value = '';
-
+                
                 await updateBalance();
             } catch (error) {
                 alert('Ошибка отправки: ' + error.message);
             }
         }
-
+        
+        function sendTransactionFromModal() {
+            const address = document.getElementById('modalSendAddress').value.trim();
+            const amount = document.getElementById('modalSendAmount').value;
+            const gasPrice = document.getElementById('modalGasPrice').value;
+            
+            document.getElementById('sendAddress').value = address;
+            document.getElementById('sendAmount').value = amount;
+            document.getElementById('gasPrice').value = gasPrice;
+            
+            closeModal('sendModal');
+            sendTransaction();
+        }
+        
         // Копирование адреса
         function copyAddress() {
+            if (!wallet) return;
             navigator.clipboard.writeText(wallet.address);
             alert('Адрес скопирован!');
         }
-
+        
         function copyReceiveAddress() {
             copyAddress();
         }
-
+        
         // Экспорт приватного ключа
         function exportPrivateKey() {
             if (!wallet) return;
             
             document.getElementById('privateKeyDisplay').textContent = wallet.privateKey;
             document.getElementById('privateKeyModal').classList.remove('hidden');
+            toggleMenu();
         }
-
-        function closePrivateKeyModal() {
-            document.getElementById('privateKeyModal').classList.add('hidden');
-        }
-
+        
         function copyPrivateKey() {
             if (!wallet) return;
             navigator.clipboard.writeText(wallet.privateKey);
             alert('Приватный ключ скопирован!');
         }
-
+        
+        // Загрузка истории транзакций
+        function loadTransactions() {
+            if (!wallet) return;
+            
+            const transactions = JSON.parse(localStorage.getItem('transactions_' + wallet.address) || '[]');
+            const container = document.getElementById('transactionList');
+            
+            if (transactions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #888;">Нет транзакций</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            transactions.forEach(tx => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item sent';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>-${tx.amount} ${tx.network}</span>
+                        <span style="font-size: 0.8rem; color: #888;">${new Date(tx.timestamp).toLocaleDateString()}</span>
+                    </div>
+                    <div style="font-size: 0.8rem; color: #0ff; margin-top: 5px;">
+                        ${tx.hash.substring(0, 10)}...${tx.hash.substring(tx.hash.length - 8)}
+                    </div>
+                    <div style="font-size: 0.7rem; color: #888;">To: ${tx.to.substring(0, 6)}...${tx.to.substring(tx.to.length - 4)}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
         // Удаление кошелька
         function clearWallet() {
             if (confirm('Вы уверены, что хотите удалить кошелек? Эта операция необратима!')) {
                 localStorage.removeItem('walletData');
                 localStorage.removeItem('walletAddress');
+                localStorage.removeItem('currentNetwork');
                 wallet = null;
+                currentNetwork = null;
                 location.reload();
             }
         }
-
+        
+        // Закрытие меню при клике вне
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menuDropdown');
+            const networkMenu = document.getElementById('networkDropdown');
+            
+            if (!event.target.closest('.menu-btn') && !event.target.closest('.menu-dropdown')) {
+                menu.classList.add('hidden');
+                networkMenu.classList.add('hidden');
+            }
+        });
+        
         // Инициализация при загрузке
-        init();
+        window.addEventListener('load', init);
     </script>
 </body>
 </html>
